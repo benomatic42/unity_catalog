@@ -50,7 +50,7 @@ jobs:
       duckdb_version: ${{ needs.build.outputs.duckdb_version }}
       duckdb_commit: ${{ needs.build.outputs.duckdb_commit }}
       deploy_extensions: unity_catalog
-      deploy_latest: ${{ startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main' }}
+      deploy_latest: ${{ startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/v2.0-cyanoptera' }}
 
   code-quality-check:
     name: Code Quality Check

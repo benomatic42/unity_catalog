@@ -8,7 +8,7 @@ name: Integration Tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, v2.0-cyanoptera]
   pull_request:
   workflow_dispatch:
 
@@ -148,8 +148,8 @@ jobs:
   cloud:
     name: Cloud (Databricks)
     needs: build
-    # Trusted refs only: pushes to main and workflow_dispatch, plus PRs whose branch lives in this
-    # repo (duckdb-org, not a fork). Fork PRs never receive secrets, so they'd only fail -- skip
+    # Trusted refs only: pushes to main or v2.0-cyanoptera and workflow_dispatch, plus PRs whose
+    # branch lives in this repo (duckdb-org, not a fork). Fork PRs never receive secrets, so they'd only fail -- skip
     # them. (The `environment: cloud` required-reviewer protection is the secret-release layer.)
     if: >-
       github.event_name == 'push' ||

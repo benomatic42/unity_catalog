@@ -9,6 +9,6 @@ duckdb_extension_load(unity_catalog
 # NOTE: replace with SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR}/../delta for local dev
 duckdb_extension_load(delta
     GIT_URL https://github.com/duckdb/duckdb-delta
-    GIT_TAG 183f961e7f3c86102a8ec2b2b9fc0043ac7a0999 # main 2026-11-19 pin (duckdb-delta#436 interval reads; also #430, #431)
+    GIT_TAG 59af49c03c0f4a24ec31b7f1240e821dab2a7208 # duckdb-delta v2.0-cyanoptera (duckdb-delta#442), the pin duckdb v2.0-cyanoptera builds
     SUBMODULES extension-ci-tools
 )
