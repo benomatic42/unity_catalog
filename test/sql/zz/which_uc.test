@@ -1,0 +1,18 @@
+# name: test/sql/zz/which_uc.test
+# description: probe (not for merge): the CI tests load the unity_catalog and delta built here
+# group: [zz]
+
+require unity_catalog
+
+require delta
+
+query II
+SELECT extension_name, loaded FROM duckdb_extensions() WHERE extension_name IN ('delta', 'unity_catalog') ORDER BY 1;
+----
+delta	true
+unity_catalog	true
+
+query I
+SELECT count(*) > 0 FROM duckdb_functions() WHERE function_name = 'unity_catalog_checkpoint_table';
+----
+true
